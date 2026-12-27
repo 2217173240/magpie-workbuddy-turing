@@ -1,0 +1,32 @@
+name: Bug report
+description: Report a reproducible bug with the plugin or macOS Turing Shield shim
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do **not** paste tokens, cookies, phone numbers, email addresses, or `logins.json` contents.
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: macOS version, chip (arm64/x86_64), Node.js version, Magpie version, WorkBuddy.app version
+      placeholder: "macOS 15.x arm64 / Node 22 / Magpie x.y.z / WorkBuddy 5.13.2"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      placeholder: |
+        1. Run ...
+        2. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Redacted logs or self-test output
+      description: Output of `node test/test-turing.mjs` or relevant error lines (redacted).
+      render: text

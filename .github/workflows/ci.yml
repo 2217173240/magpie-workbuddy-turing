@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+
+      - name: Check JS syntax
+        run: |
+          node --check index.mjs
+          node --check opencode.mjs
+          node --check opencode2.mjs
+          node --check turing-token.mjs
+          node --check turing-worker.cjs
+          node --check shim/index.cjs
+
+      - name: Check shell scripts syntax
+        run: |
+          bash -n install.sh
+          bash -n scripts/setup-shim.sh
+          bash -n scripts/uninstall-shim.sh
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Ensure no proprietary native binaries are committed
+        run: |
+          if find . -path ./.git -prune -o -name '*.node' -print | grep -q .; then
+            echo "error: compiled .node binary found in repository" >&2
+            exit 1
+          fi
+          echo "OK: zero .node binaries in repository"
+
+  compile-shim-macos:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Verify cfpump.c compiles cleanly on macOS
+        run: |
+          clang -arch "$(uname -m)" -bundle -undefined dynamic_lookup -O2 -Wall -Wextra -Werror \
+            -framework CoreFoundation \
+            -o /tmp/cfpump.node \
+            shim/cfpump.c
+          ls -lh /tmp/cfpump.node

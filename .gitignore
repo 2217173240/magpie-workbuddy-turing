@@ -1,0 +1,9 @@
+# Compiled native artifacts & local symlinks (never redistribute)
+*.node
+shim/build/
+.DS_Store
+node_modules/
+*.log
+*.tmp
+.env
+.env.*

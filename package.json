@@ -1,0 +1,58 @@
+{
+  "name": "magpie-workbuddy-turing-auth",
+  "version": "0.2.91-turing.1",
+  "description": "Magpie / OpenCode provider plugin for WorkBuddy CN & WorkBuddy AI with native macOS Turing Shield X-Device-Token support via an isolated Node child process.",
+  "type": "module",
+  "main": "./opencode.mjs",
+  "exports": {
+    ".": "./opencode2.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "opencode.mjs",
+    "opencode2.mjs",
+    "turing-token.mjs",
+    "turing-worker.cjs",
+    "shim/cfpump.c",
+    "shim/index.cjs",
+    "shim/package.json",
+    "scripts/setup-shim.sh",
+    "scripts/uninstall-shim.sh",
+    "install.sh",
+    "icon.svg",
+    "icon.png",
+    "README.md",
+    "README.zh.md",
+    "CHANGELOG.md",
+    "SAFETY.md",
+    "THIRD_PARTY_NOTICES.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/turing-unit.test.mjs",
+    "test:live": "node test/test-turing.mjs",
+    "setup-shim": "bash scripts/setup-shim.sh"
+  },
+  "keywords": [
+    "magpie",
+    "magpie-plugin",
+    "opencode",
+    "workbuddy",
+    "codebuddy",
+    "macos",
+    "turing-shield",
+    "llm-gateway"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wscffaa/magpie-workbuddy-turing.git"
+  },
+  "homepage": "https://github.com/wscffaa/magpie-workbuddy-turing#readme",
+  "bugs": {
+    "url": "https://github.com/wscffaa/magpie-workbuddy-turing/issues"
+  },
+  "license": "MIT"
+}

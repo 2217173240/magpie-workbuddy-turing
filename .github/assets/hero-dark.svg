@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 160" width="720" height="160">
+  <defs>
+    <linearGradient id="emblem-d" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+    <linearGradient id="word-d" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(26,28)">
+    <rect width="104" height="104" rx="26" fill="url(#emblem-d)"/>
+    <path d="M52 17 L81 29 L81 55 C81 74 68 87 52 93 C36 87 23 74 23 55 L23 29 Z" fill="#0f172a"/>
+    <path d="M39 54 L48 63 L66 43" fill="none" stroke="#34d399" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="156" y="79" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="-0.8" fill="url(#word-d)">magpie-workbuddy-turing</text>
+  <text x="158" y="114" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#94a3b8">Native macOS Turing Shield (X-Device-Token) · Zero Binaries Bundled</text>
+</svg>
